@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #f5f0e8;
+    color: #0a0a0f;
+    min-height: 100vh;
+  }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .perspective { perspective: 600px; }
+  .preserve-3d { transform-style: preserve-3d; }
+}
+
+.tile-reveal {
+  animation: flipIn 0.5s ease forwards;
+}
+.tile-pop {
+  animation: pop 0.12s ease;
+}
+
+/* Heatmap cells */
+.heatmap-cell {
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+.heatmap-cell:hover {
+  transform: scale(1.3);
+  z-index: 10;
+  position: relative;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f5f0e8; }
+::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
